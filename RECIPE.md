@@ -84,7 +84,8 @@ working/cursor `#5ef6ff`, done/solid `#fcee0a`, blocked `#ff003c`.
   `tools/palettes.mjs` with fixed accent/background ratios measured on the red. The light scheme is
   `cyber-theme-claro.json` plus `cyber-theme-<color>-claro.json` (paper background `#f6f1ee`, darker accents,
   dark ANSI); the layout's `theme` is `{light: cyber-theme-claro, dark: cyber-theme}`, and the accent popup
-  applies the light or dark variant of the chosen color to match the current appearance. The map's sea and
+  applies the light or dark variant of the chosen color to match the current appearance. In light mode the popup also lists Branco
+  (`cyber-theme-branco-claro.json`): white chrome and surfaces with no accent tint, graphite accent. The map's sea and
   land follow the mode.
 - Fonts in `mods/cyber-theme-chrome/fonts/`: Chakra Petch, Rajdhani, Share Tech Mono (OFL).
 - `herdr` API: `spaces`, `panes`, `agents`, `terminals`, `focused`, `machines`, `theme`, `shared`/`setShared`

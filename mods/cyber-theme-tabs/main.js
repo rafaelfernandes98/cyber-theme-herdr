@@ -159,7 +159,7 @@ export default class Tabs extends View {
       .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
       // Accent color: opens cyber-theme-palette (preset themes that replace the red).
       .child(button("accent-color", div().size(12).rounded(0).bg(t.accent).border_1().border_color(t.foreground),
-        () => openOverlay({ mod: "cyber-theme-palette", kind: "popup", width: 200, height: 270 })).tooltip("Cor do tema"))
+        () => openOverlay({ mod: "cyber-theme-palette", kind: "popup", width: 200, height: 300 })).tooltip("Cor do tema"))
       .when(w?.buttons, el => el.child(button("minimize", w.platform === "windows" ? svg("mods/cyber-theme-tabs/win-min.svg").size(16) : "−", () => run("window.minimize")))
         .child(button("maximize", w.platform === "windows" ? svg(`mods/cyber-theme-tabs/${w.maximized ? "win-restore" : "win-max"}.svg`).size(16) : "□", () => run("window.maximize")))
         .child(button("close-window", w.platform === "windows" ? svg("mods/cyber-theme-tabs/win-close.svg").size(16) : svg("mods/pane/close.svg").size(13), () => run("window.close"))));

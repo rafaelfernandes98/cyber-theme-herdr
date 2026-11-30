@@ -23,11 +23,15 @@ const COLORS = [
   { label: "Azul", theme: "cyber-theme-azul", light: "cyber-theme-azul-claro", accent: "#4c8dff", lightAccent: "#2563d9" },
   { label: "Violeta", theme: "cyber-theme-violeta", light: "cyber-theme-violeta-claro", accent: "#a879ff", lightAccent: "#7b4be0" },
   { label: "Magenta", theme: "cyber-theme-magenta", light: "cyber-theme-magenta-claro", accent: "#ff4fa8", lightAccent: "#d6247f" },
+  { label: "Branco", light: "cyber-theme-branco-claro", lightAccent: "#2f2a2d", lightOnly: true },
 ];
 const isLight = (t) => { const c = (t.background ?? "#000000").slice(1); return (parseInt(c.slice(0, 2), 16) * 299 + parseInt(c.slice(2, 4), 16) * 587 + parseInt(c.slice(4, 6), 16) * 114) / 1000 > 140; };
 // Cada cor tem um tema escuro e um claro; vale o do modo atual.
 const accentOf = (c, light) => (light ? c.lightAccent : c.accent);
-const current = () => { const t = theme(); const a = (t.accent ?? "").toLowerCase(); const l = isLight(t); return COLORS.findIndex((c) => accentOf(c, l).toLowerCase() === a); };
+// "Branco" só existe no claro.
+const COLORS_ALL = COLORS;
+const colors = (light) => COLORS_ALL.filter((c) => light || !c.lightOnly);
+const current = () => { const t = theme(); const a = (t.accent ?? "").toLowerCase(); const l = isLight(t); return colors(l).findIndex((c) => accentOf(c, l).toLowerCase() === a); };
 
 export default class Palette extends View {
   init(_props, cx) {
@@ -39,7 +43,7 @@ export default class Palette extends View {
   }
 
   choose(i) {
-    const c = COLORS[i];
+    const c = colors(isLight(theme()))[i];
     if (!c) return;
     closeOverlay(props()?.overlay);
     run("app.theme", { name: isLight(theme()) ? c.light : c.theme });
@@ -63,8 +67,8 @@ export default class Palette extends View {
       .child(W.paint_path(cutPath(CUT - 1), t.popover).absolute().top(1).left(1).right(1).bottom(1))
       .child(bracket().bottom(3).right(3).border_b(1).border_r(1))
       .on_key_down((e, cx) => {
-        if (e.key === "down") this.at = (this.at + 1) % COLORS.length;
-        else if (e.key === "up") this.at = (this.at + COLORS.length - 1) % COLORS.length;
+        if (e.key === "down") this.at = (this.at + 1) % colors(isLight(theme())).length;
+        else if (e.key === "up") this.at = (this.at + colors(isLight(theme())).length - 1) % colors(isLight(theme())).length;
         else if (e.key === "enter") return this.choose(this.at);
         else if (e.key === "escape") return closeOverlay(props()?.overlay);
         else return;
@@ -73,7 +77,7 @@ export default class Palette extends View {
       .child(h_flex().h(18).px(8).gap(6).items_center().flex_none()
         .child(div().font_family(MONO).text_size(9).text_color(t.dim).child("//01"))
         .child(div().font_family("Chakra Petch").font_semibold().text_size(9).text_color(t.dim).child("ACCENT COLOR")))
-      .children(COLORS.map((c, i) => {
+      .children(colors(light).map((c, i) => {
         const on = i === this.at;
         return h_flex()
           .id(`pc-${i}`)

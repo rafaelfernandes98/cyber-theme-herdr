@@ -15,6 +15,8 @@ export const PRESETS = [
   { name: "violeta", accent: "#a879ff", light: "#7b4be0" },
   { name: "magenta", accent: "#ff4fa8", light: "#d6247f" },
 ];
+// Só no claro: superfícies brancas, sem tom de accent, e um grafite como accent.
+export const BRANCO = { name: "branco", light: "#2f2a2d", white: true };
 export const RED = { name: "", accent: "#f44638", light: "#c62a1f" };
 
 // Base do tema claro: tudo que não depende do accent.
@@ -86,18 +88,22 @@ for (const p of PRESETS) {
 }
 
 const L = LIGHT, S = L.status;
-for (const p of [RED, ...PRESETS]) {
+for (const p of [RED, ...PRESETS, BRANCO]) {
   const d = deriveLight(p.light, L.paper, L.foreground);
+  if (p.white) Object.assign(d, {
+    chrome: "#ffffff", surface: "#ffffff", popover: "#ffffff", raised: "#fafafa",
+    hover: "#efeeee", selected: "#e0dddd", border: "#b9b3b4",
+  });
   const out = {
-    background: L.terminal,
+    background: p.white ? "#ffffff" : L.terminal,
     foreground: L.foreground,
     selection: d.selected,
     cursor: L.cursor,
     ansi: L.ansi,
     colors: {
-      canvas: L.paper,
+      canvas: p.white ? "#f3f3f3" : L.paper,
       ...d,
-      background: L.terminal,
+      background: p.white ? "#ffffff" : L.terminal,
       input: S.working,
       foreground: L.foreground,
       accent_foreground: "#ffffff",
