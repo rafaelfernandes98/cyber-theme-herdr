@@ -25,7 +25,7 @@ export const LIGHT = {
   cursor: "#008b99",
   ansi: [
     "#2a2326", "#c4122f", "#1a7f4b", "#9a6b00", "#1f5fb0", "#a02a9e", "#0b7c86", "#8a8280",
-    "#5c5456", "#e0304f", "#2a9d5f", "#b8860b", "#3b7be0", "#b84cd6", "#138f9b", "#14110f",
+    "#b5adab", "#e0304f", "#2a9d5f", "#b8860b", "#3b7be0", "#b84cd6", "#138f9b", "#14110f",
   ],
   status: { working: "#008b99", blocked: "#e8143f", done: "#c99a00", solid: "#fcee0a", ink: "#14110f" },
 };
