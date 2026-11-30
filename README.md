@@ -8,6 +8,7 @@ Visual próprio para o Herdr: tema + layout + mods. Descrição completa em [REC
 | `themes/cyber-theme.json` | paleta (terminal + `colors` da UI). Tem o nome do layout, então é o tema dele. |
 | `layouts/cyber-theme.json` | estrutura da janela, fontes, `"theme": "cyber-theme"`, `"toast": "cyber-theme-toast"` |
 | `themes/cyber-theme-<cor>.json` | cores pré-definidas que substituem o vermelho, geradas por `node tools/palettes.mjs` (não editar à mão) |
+| `themes/cyber-theme-claro.json`, `themes/cyber-theme-<cor>-claro.json` | tema claro (vermelho e as outras cores), também gerado por `tools/palettes.mjs`. O layout usa `"theme": {"light": "cyber-theme-claro", "dark": "cyber-theme"}`, então segue o modo claro/escuro do sistema (ou o `appearance` do Herdr) |
 | `mods/cyber-theme-*` | agents, chrome, files, menu, new-menu, palette, pane, picker, radio, spaces, status, tabs, toast |
 | `tools/palettes.mjs` | gera os temas de cor a partir de `themes/cyber-theme.json` |
 

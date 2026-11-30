@@ -51,8 +51,10 @@ async function gh(args, cwd, on) {
 const DIAMOND = PathBuilder.fill().add_polygon([[3.5, 0], [7, 3.5], [3.5, 7], [0, 3.5]], true).build();
 
 // Map look: sea, land, points. Point box: 40px drawing area around the 28px hit area.
-const SEA = "#0a1220";
-const LAND = "#151822"; // a shade lighter than canvas (#0a0b0f), clearly apart from the sea
+// Dark: sea #0a1220, land a shade lighter than canvas (#0a0b0f), clearly apart from the sea. Light: pale blue sea, paper land.
+const isLight = (t) => { const c = (t.background ?? "#000000").slice(1); return (parseInt(c.slice(0, 2), 16) * 299 + parseInt(c.slice(2, 4), 16) * 587 + parseInt(c.slice(4, 6), 16) * 114) / 1000 > 140; };
+const seaOf = (t) => (isLight(t) ? "#d6e3f0" : "#0a1220");
+const landOf = (t) => (isLight(t) ? "#f8f5f0" : "#151822");
 const HIT = 28, ART = 40;
 const circle = (r) => { let p = PathBuilder.stroke(1).move_to(ART / 2 + r, ART / 2); for (let i = 1; i <= 48; i++) { const a = (i / 48) * Math.PI * 2; p = p.line_to(ART / 2 + Math.cos(a) * r, ART / 2 + Math.sin(a) * r); } return p.build(); };
 const RING9 = circle(9), RING12 = circle(12);
@@ -251,18 +253,18 @@ export default class Spaces extends View {
           .when(!mine.length, (el) => el.child(div().pt(6).font_family(MONO).text_size(9).text_color(t.dim).child("NO SPACES")))
           .when(Boolean(geo.land), (el) => el
             .child(at(W.paint_path(geo.coast6, Background.solid(t.working).opacity(0.06))))
-            .child(at(W.paint_path(geo.landFill, LAND)))
+            .child(at(W.paint_path(geo.landFill, landOf(t))))
             .child(at(W.paint_path(geo.coast1, Background.solid(t.working).opacity(0.3))))
             .when(Boolean(geo.suburbs), (e) => e.child(at(W.paint_path(geo.suburbs, Background.solid(t.accent).opacity(0.18)))))
-            .when(Boolean(geo.islets), (e) => e.child(at(W.paint_path(geo.islets, LAND))))
-            .when(Boolean(geo.river), (e) => e.child(at(W.paint_path(geo.banks, Background.solid(t.working).opacity(0.25)))).child(at(W.paint_path(geo.river, SEA))))
+            .when(Boolean(geo.islets), (e) => e.child(at(W.paint_path(geo.islets, landOf(t)))))
+            .when(Boolean(geo.river), (e) => e.child(at(W.paint_path(geo.banks, Background.solid(t.working).opacity(0.25)))).child(at(W.paint_path(geo.river, seaOf(t)))))
             .when(Boolean(geo.roads), (e) => e.child(at(W.paint_path(geo.roads, Background.solid(t.working).opacity(0.6)))))
             .when(Boolean(geo.bridges), (e) => e.child(at(W.paint_path(geo.bridges, Background.solid(t.working).opacity(0.8))))))
           .when(Boolean(tg.leaders), (el) => el.child(at(W.paint_path(tg.leaders, t.solid))))
           .children(geo.points.filter((p) => info[p.id]).map((p) => this.point(t, merged(p.id), p, this.rings(items.find((it) => it.id === p.id)), anim)))
           .children(geo.points.filter((p) => info[p.id]).map((p) => { const g = merged(p.id); return this.tag(t, g.s, tg.at[p.id], g.agents.some((a) => a.status === "blocked"), g.kids); })));
     });
-    return div().relative().flex_1().min_h(0).bg(SEA)
+    return div().relative().flex_1().min_h(0).bg(seaOf(t))
       .on_size_change((size, cx) => {
         if (Math.round(size.width) !== this.size.width) { this.size = { width: Math.round(size.width) }; cx.notify(); }
       })

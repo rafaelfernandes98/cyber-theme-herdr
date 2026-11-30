@@ -15,16 +15,19 @@ const MONO = "Share Tech Mono";
 
 // Manter em sincronia com tools/palettes.mjs. "cyber-theme" é o vermelho original.
 const COLORS = [
-  { label: "Vermelho", theme: "cyber-theme", accent: "#f44638" },
-  { label: "Laranja", theme: "cyber-theme-laranja", accent: "#ff8a1f" },
-  { label: "Âmbar", theme: "cyber-theme-ambar", accent: "#ffc23d" },
-  { label: "Verde", theme: "cyber-theme-verde", accent: "#5be08a" },
-  { label: "Ciano", theme: "cyber-theme-ciano", accent: "#35d0e6" },
-  { label: "Azul", theme: "cyber-theme-azul", accent: "#4c8dff" },
-  { label: "Violeta", theme: "cyber-theme-violeta", accent: "#a879ff" },
-  { label: "Magenta", theme: "cyber-theme-magenta", accent: "#ff4fa8" },
+  { label: "Vermelho", theme: "cyber-theme", light: "cyber-theme-claro", accent: "#f44638", lightAccent: "#c62a1f" },
+  { label: "Laranja", theme: "cyber-theme-laranja", light: "cyber-theme-laranja-claro", accent: "#ff8a1f", lightAccent: "#d9600a" },
+  { label: "Âmbar", theme: "cyber-theme-ambar", light: "cyber-theme-ambar-claro", accent: "#ffc23d", lightAccent: "#b07800" },
+  { label: "Verde", theme: "cyber-theme-verde", light: "cyber-theme-verde-claro", accent: "#5be08a", lightAccent: "#1f9d55" },
+  { label: "Ciano", theme: "cyber-theme-ciano", light: "cyber-theme-ciano-claro", accent: "#35d0e6", lightAccent: "#0a8fa5" },
+  { label: "Azul", theme: "cyber-theme-azul", light: "cyber-theme-azul-claro", accent: "#4c8dff", lightAccent: "#2563d9" },
+  { label: "Violeta", theme: "cyber-theme-violeta", light: "cyber-theme-violeta-claro", accent: "#a879ff", lightAccent: "#7b4be0" },
+  { label: "Magenta", theme: "cyber-theme-magenta", light: "cyber-theme-magenta-claro", accent: "#ff4fa8", lightAccent: "#d6247f" },
 ];
-const current = () => COLORS.findIndex((c) => c.accent.toLowerCase() === (theme().accent ?? "").toLowerCase());
+const isLight = (t) => { const c = (t.background ?? "#000000").slice(1); return (parseInt(c.slice(0, 2), 16) * 299 + parseInt(c.slice(2, 4), 16) * 587 + parseInt(c.slice(4, 6), 16) * 114) / 1000 > 140; };
+// Cada cor tem um tema escuro e um claro; vale o do modo atual.
+const accentOf = (c, light) => (light ? c.lightAccent : c.accent);
+const current = () => { const t = theme(); const a = (t.accent ?? "").toLowerCase(); const l = isLight(t); return COLORS.findIndex((c) => accentOf(c, l).toLowerCase() === a); };
 
 export default class Palette extends View {
   init(_props, cx) {
@@ -39,12 +42,12 @@ export default class Palette extends View {
     const c = COLORS[i];
     if (!c) return;
     closeOverlay(props()?.overlay);
-    run("app.theme", { name: c.theme });
+    run("app.theme", { name: isLight(theme()) ? c.light : c.theme });
   }
 
   render() {
     const t = theme();
-    const active = current();
+    const active = current(), light = isLight(t);
     const bracket = () => div().absolute().size(8).border_color(t.accent);
     return v_flex()
       .id("palette")
@@ -87,9 +90,9 @@ export default class Palette extends View {
           .on_hover((h, cx) => { if (h && this.at !== i) { this.at = i; cx.notify(); } })
           .on_click(() => this.choose(i))
           .child(div().w(8).flex_none().text_size(10).text_color(t.working).child(on ? "▸" : ""))
-          .child(div().size(12).flex_none().rounded(0).bg(c.accent).border_1().border_color(i === active ? t.foreground : c.accent))
+          .child(div().size(12).flex_none().rounded(0).bg(accentOf(c, light)).border_1().border_color(i === active ? t.foreground : accentOf(c, light)))
           .child(div().flex_1().truncate().child(c.label))
-          .child(div().flex_none().font_family(MONO).text_size(10).text_color(i === active ? t.accent : t.dim).child(i === active ? "ATIVO" : c.accent.toUpperCase()));
+          .child(div().flex_none().font_family(MONO).text_size(10).text_color(i === active ? t.accent : t.dim).child(i === active ? "ATIVO" : accentOf(c, light).toUpperCase()));
       }));
   }
 }
