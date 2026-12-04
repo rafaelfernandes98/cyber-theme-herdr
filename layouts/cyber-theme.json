@@ -13,8 +13,8 @@
   ],
   "background": {
     "gradient": [
-      "#0a0b0f",
-      "#05060a"
+      "canvas",
+      "canvas"
     ],
     "angle": 170
   },
@@ -208,7 +208,10 @@
       ]
     }
   ],
-  "theme": "cyber-theme",
+  "theme": {
+    "light": "cyber-theme-claro",
+    "dark": "cyber-theme"
+  },
   "font": "JetBrains Mono",
   "font_size": 14,
   "ui_font": "Rajdhani",
